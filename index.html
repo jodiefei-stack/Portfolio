@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name · Portfolio</title>
+<meta name="description" content="Projects, research, creative work and writing by Your Name.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<style>
+/* VOICE: quiet, gallery-like; soft abstract ink drawings carry the personality.
+   IDEA: a sketchbook where each section is one loose brush drawing of a figure.
+   PICTURE: tapered single-line figures; on exit each line unbends and flows off the page.
+   COLOUR and TYPE: light cream paper, near-black ink only; Instrument Serif + Inter.
+   LAYOUT: home = face centred with the index either side; pages = figure to one side, text to the other. */
+:root{color-scheme:light;--bg:#FBF8F1;--ink:#151412;--soft:#6A665E}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html.moving{overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding:28px max(5vw,20px) 0;position:relative;z-index:2}
+.name{font-family:'Instrument Serif',Georgia,serif;font-size:26px}
+.topnav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;transition:opacity .35s}
+.topnav a{color:var(--soft);padding:4px 0}
+.topnav a.on,.topnav a:hover{color:var(--ink)}
+body.home .topnav{opacity:0;pointer-events:none}
+</style>
+<header>
+  <a class="name" href="#home">Your Name</a>
+  <nav class="topnav" id="topnav" aria-label="Sections"></nav>
+</header>
+
+<style>
+main{position:relative;min-height:calc(100vh - 110px);padding:0 max(5vw,20px)}
+.stage{position:absolute;top:0;bottom:0;width:46%;transition:left .0s}
+.stage svg{position:absolute;inset:4% 0 6%;width:100%;height:90%;overflow:visible}
+.stage path{fill:var(--ink);stroke:none}
+.cols{position:relative;display:grid;align-items:center;min-height:calc(100vh - 110px);gap:clamp(16px,3vw,48px)}
+.side{transition:opacity .4s ease,transform .4s ease}
+.side.out{opacity:0;transform:translateY(6px)}
+body.home .stage{left:27%;width:46%}
+body.home .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+body.home .gap{display:block}
+.gap{display:none}
+body.figL .stage{left:max(3vw,12px)}
+body.figR .stage{left:auto;right:max(3vw,12px)}
+body.figL .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.figR .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.figL #right{grid-column:2}
+body.figR #right{grid-column:1;grid-row:1;padding-left:4vw}
+body:not(.home) #left{display:none}
+.left{text-align:right}
+.group{margin:0 0 30px}
+.group h4{margin:0 0 6px;font:500 13px/1.4 Inter,sans-serif;color:var(--soft)}
+.group a{display:block;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,2.1vw,30px);line-height:1.2;padding:3px 0;width:fit-content;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/0 1px;transition:background-size .35s ease}
+.left .group a{margin-left:auto;background-position:100% 100%}
+.group a:hover{background-size:100% 1px}
+.page{max-width:440px}
+.page .kicker{font-size:13px;color:var(--soft);margin:0 0 10px}
+.page h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+.page p{margin:0 0 14px;color:#2F2D29;max-width:38ch}
+.sibs{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 22px;font-size:14px}
+.sibs a{color:var(--soft);border-bottom:1px solid transparent}
+.sibs a.on{color:var(--ink);border-color:var(--ink)}
+.more{display:inline-block;margin-top:6px;border-bottom:1px solid var(--ink);font-size:15px}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 10px;max-width:340px}
+.frames div{aspect-ratio:3/4;border:1px solid var(--ink);display:grid;place-items:center;font-size:13px;color:var(--soft)}
+.sample{font-size:12px;color:var(--soft);margin-top:20px}
+@media(max-width:760px){
+  .stage,body.home .stage,body.figL .stage,body.figR .stage{position:relative;left:auto;right:auto;width:100%;height:48vh}
+  .cols,body.home .cols,body.figL .cols,body.figR .cols{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:40px}
+  body.home .gap{display:none}
+  .left{text-align:left}.left .group a{margin-left:0;background-position:0 100%}
+  body.figR #right{grid-column:1;padding-left:0}
+}
+</style>
+<main>
+  <div class="stage" id="stage" aria-hidden="true"><svg id="art" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="cols">
+    <nav class="side left" id="left" aria-label="Index"></nav>
+    <div class="gap"></div>
+    <section class="side" id="right" aria-live="polite"></section>
+  </div>
+</main>
+
+<script>
+{
+/* Each figure is a list of strokes; each stroke is a list of points joined by a smooth curve. */
+const FIG={
+face:[
+ [[300,132],[264,98],[210,88],[158,104],[122,146],[104,206],[102,274],[112,342],[136,402],[172,448],[214,468],[254,456],[284,418],[302,362],[308,300]],
+ [[262,96],[318,92],[350,128],[350,186],[334,236]],
+ [[130,230],[158,210],[192,208],[214,224],[224,258],[228,298],[226,330],[216,350],[232,358],[248,350]],
+ [[140,266],[158,278],[182,280],[200,268]],
+ [[240,260],[258,250],[280,252],[298,266]],
+ [[176,406],[196,397],[212,403],[228,397],[248,406],[228,416],[196,416],[178,408]],
+ [[246,466],[252,496],[264,520]]
+],
+stand:[
+ [[200,80],[212,61],[232,58],[246,74],[244,96],[230,110],[214,112]],
+ [[204,112],[198,140],[184,168],[178,210],[186,254],[176,300],[170,350],[180,410],[174,470],[182,502]],
+ [[228,116],[232,146],[246,168],[244,206],[236,250],[250,300],[242,356],[232,414],[240,470],[232,502]],
+ [[248,168],[282,168],[312,152],[336,126],[352,98]],
+ [[198,172],[172,208],[166,250],[186,272],[208,266]],
+ [[30,478],[110,462],[200,482],[300,458],[380,472]]
+],
+jump:[
+ [[262,94],[276,78],[296,80],[304,98],[296,116],[278,120]],
+ [[290,124],[282,160],[262,200],[236,226],[290,250],[340,270],[374,294]],
+ [[266,116],[250,150],[228,186],[214,214],[170,206],[120,184],[72,170]],
+ [[276,140],[310,116],[336,82],[350,46]],
+ [[270,140],[236,112],[214,76],[206,40]],
+ [[120,446],[220,436],[320,448]]
+],
+think:[
+ [[196,130],[222,118],[244,130],[250,154],[240,176],[220,184]],
+ [[190,140],[176,170],[160,212],[146,262],[140,312],[146,356],[166,390],[196,404],[240,410],[288,408]],
+ [[258,402],[270,350],[280,302],[272,278],[246,292],[214,316],[188,330]],
+ [[196,206],[214,240],[240,266],[266,278],[260,244],[248,212],[236,188],[244,178]],
+ [[104,424],[220,428],[334,420]]
+],
+pair:[
+ [[82,250],[66,196],[72,136],[104,96],[148,100],[176,132],[186,172],[198,198],[184,206],[190,222],[180,234],[190,252],[178,274],[150,292],[146,344],[132,404]],
+ [[318,274],[336,222],[330,162],[300,122],[258,126],[232,158],[226,198],[214,222],[228,230],[222,246],[232,258],[222,276],[234,296],[258,312],[264,364],[280,424]],
+ [[146,164],[160,172],[174,166]],
+ [[274,190],[260,198],[246,192]]
+],
+bust:[
+ [[150,474],[156,402],[150,342],[130,302],[118,252],[126,192],[156,142],[204,120],[250,128],[278,162],[288,202],[304,228],[290,238],[294,252],[286,264],[292,278],[280,292],[258,300],[252,342],[258,402],[272,474]],
+ [[156,142],[128,112],[132,76],[164,64],[188,84],[178,114],[156,126]],
+ [[244,190],[256,184],[268,192]],
+ [[180,222],[198,210],[208,228],[196,246],[184,240]]
+]
+};
+
+const NAV=[
+ {side:'l',label:'Projects',items:[['asset-map','Healthcare asset map'],['screening','Screening method']]},
+ {side:'l',label:'Research',items:[['sport-science','Sports science study']]},
+ {side:'r',label:'Creative',items:[['posters','Posters'],['images','Images']]},
+ {side:'r',label:'Writing',items:[['essays','Essays']]},
+ {side:'r',label:'About',items:[['about','CV and contact']]}
+];
+const PAGES={
+ 'asset-map':{fig:'stand',at:'L',cat:'Projects',title:'Healthcare asset map',body:['An interactive map of outpatient sites in one region, screened the way a private equity team would look for a platform target.','Filter by ownership, payer mix and distance to the nearest competitor.'],more:'Open the map'},
+ 'screening':{fig:'stand',at:'L',cat:'Projects',title:'Screening method',body:['How the long list became a short list: the criteria, the data sources and the judgement calls along the way.'],more:'Read the method'},
+ 'sport-science':{fig:'jump',at:'R',cat:'Research',title:'Sports science study',body:['A study of training load and recovery in competitive athletes: the question, the method and what the data showed.'],more:'Read the paper'},
+ 'posters':{fig:'pair',at:'L',cat:'Creative',title:'Posters',body:['Campaign posters and event pieces.'],frames:true},
+ 'images':{fig:'pair',at:'L',cat:'Creative',title:'Images',body:['Photography and social visuals made for marketing work.'],frames:true},
+ 'essays':{fig:'think',at:'R',cat:'Writing',title:'Essays',body:['Longer pieces on healthcare, sport and the business of both.'],more:'Read the essays'},
+ 'about':{fig:'bust',at:'L',cat:'About',title:'CV and contact',body:['A short paragraph about who you are, what you work on and what you are looking for next.','Email: you@example.com'],more:'Download CV (PDF)'}
+};
+
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('art');
+const L=document.getElementById('left'),R=document.getElementById('right'),TOP=document.getElementById('topnav');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const inOut=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2, easeIn=x=>x*x*x, easeOut=x=>1-(1-x)**3;
+
+/* Catmull-Rom spline through the points, sampled evenly along its length. */
+const probe=document.createElementNS(NS,'path');
+function sample(pts){
+  const P=[pts[0],...pts,pts[pts.length-1]];let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<P.length-2;i++){
+    const [a,b,c,e]=[P[i-1],P[i],P[i+1],P[i+2]];
+    d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`;
+  }
+  probe.setAttribute('d',d);svg.appendChild(probe);
+  const len=probe.getTotalLength(),out=[];
+  for(let s=0;s<=len;s+=1.5){const q=probe.getPointAtLength(s);out.push([q.x,q.y])}
+  const q=probe.getPointAtLength(len);out.push([q.x,q.y]);probe.remove();
+  return out;
+}
+
+/* A brush outline around a centre line: thin at both ends, gently swelling in between. */
+function brush(c,seed){
+  const n=c.length;if(n<2)return'';
+  const total=(n-1)*1.5,Lf=[],Rt=[];
+  for(let i=0;i<n;i++){
+    const s=i*1.5,a=c[Math.max(0,i-2)],b=c[Math.min(n-1,i+2)];
+    let dx=b[0]-a[0],dy=b[1]-a[1];const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+    const taper=Math.pow(clamp(s/26),.55)*Math.pow(clamp((total-s)/34),.55);
+    const w=(1.05+.95*taper)*(0.88+.12*Math.sin(s/47+seed))*taper+0.35;
+    Lf.push(`${(c[i][0]-dy*w).toFixed(2)},${(c[i][1]+dx*w).toFixed(2)}`);
+    Rt.push(`${(c[i][0]+dy*w).toFixed(2)},${(c[i][1]-dx*w).toFixed(2)}`);
+  }
+  return'M'+Lf.join('L')+'L'+Rt.reverse().join('L')+'Z';
+}
+
+let strokes=[];
+function build(key){
+  svg.innerHTML='';
+  strokes=FIG[key].map((pts,i)=>{
+    const el=document.createElementNS(NS,'path');svg.appendChild(el);
+    return{el,c:sample(pts),seed:i*1.7};
+  });
+}
+
+function run(ms,step){return new Promise(done=>{
+  if(reduce){step(1);return done()}
+  const t0=performance.now();
+  const f=now=>{const t=clamp((now-t0)/ms);step(t);t<1?requestAnimationFrame(f):done()};
+  requestAnimationFrame(f);
+})}
+
+/* Draw in: each line is laid down from its start, one after another with overlap. */
+function drawIn(key){
+  build(key);
+  const lens=strokes.map(s=>s.c.length),sum=lens.reduce((a,b)=>a+b,0);
+  let acc=0;const spans=strokes.map((s,i)=>{const a=acc/sum*0.8;acc+=lens[i];return[a,Math.min(1,acc/sum*0.8+0.2)]});
+  return run(Math.min(2600,1100+sum*0.9),t=>{
+    strokes.forEach((s,i)=>{
+      const p=inOut(clamp((t-spans[i][0])/(spans[i][1]-spans[i][0])));
+      const k=Math.max(2,Math.round(p*s.c.length));
+      s.el.setAttribute('d',p>0?brush(s.c.slice(0,k),s.seed):'');
+    });
+  });
+}
+
+/* Exit: each line straightens from its leading end and flows off the top or bottom like a ribbon. */
+function flowOut(){
+  if(!strokes.length)return Promise.resolve();
+  const H=900;
+  const plans=strokes.map((s,i)=>{
+    const cy=s.c.reduce((a,p)=>a+p[1],0)/s.c.length;
+    const up=(i%2===0)?cy<300:cy<220;
+    let c=s.c.slice();
+    const lead=up?(c[0][1]<c[c.length-1][1]?0:1):(c[0][1]>c[c.length-1][1]?0:1);
+    if(lead)c.reverse();
+    const A=c[0],dir=up?-1:1;
+    const line=c.map((p,j)=>[A[0],A[1]+dir*j*1.5]);
+    return{s,c,line,dir,delay:i*0.05,dist:H+c.length*1.5};
+  });
+  return run(1600,t=>{
+    for(const pl of plans){
+      const n=pl.c.length,out=new Array(n);
+      for(let j=0;j<n;j++){
+        const f=j/n;
+        const st=inOut(clamp((t-pl.delay-0.30*f)/0.45));
+        const tr=easeIn(clamp((t-pl.delay-0.18-0.22*f)/0.6));
+        const p=pl.c[j],q=pl.line[j];
+        out[j]=[p[0]+(q[0]-p[0])*st,p[1]+(q[1]-p[1])*st+pl.dir*pl.dist*tr];
+      }
+      pl.s.el.setAttribute('d',brush(out,pl.s.seed));
+    }
+  });
+}
+
+const navHTML=gs=>gs.map(g=>`<div class="group"><h4>${g.label}</h4>${g.items.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('')}</div>`).join('');
+TOP.innerHTML=NAV.map(g=>`<a href="#${g.items[0][0]}" data-cat="${g.label}">${g.label}</a>`).join('');
+
+function renderText(id){
+  const b=document.body;b.classList.remove('home','figL','figR');
+  if(id==='home'){
+    b.classList.add('home');
+    L.innerHTML=navHTML(NAV.filter(g=>g.side==='l'));
+    R.innerHTML=navHTML(NAV.filter(g=>g.side==='r'));
+  }else{
+    const p=PAGES[id],g=NAV.find(x=>x.label===p.cat);
+    b.classList.add(p.at==='L'?'figL':'figR');
+    R.innerHTML=`<article class="page"><p class="kicker">${p.cat}</p>${g.items.length>1?`<div class="sibs">${g.items.map(([k,t])=>`<a href="#${k}"${k===id?' class="on"':''}>${t}</a>`).join('')}</div>`:''}<h1>${p.title}</h1>${p.body.map(x=>`<p>${x}</p>`).join('')}${p.frames?'<div class="frames"><div>Image</div><div>Image</div></div>':''}${p.more?`<a class="more" href="#${id}">${p.more} →</a>`:''}<p class="sample">Sample text. Your own words go here.</p></article>`;
+  }
+  TOP.querySelectorAll('a').forEach(a=>a.classList.toggle('on',id!=='home'&&a.dataset.cat===PAGES[id].cat));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{L.classList.remove('out');R.classList.remove('out')}));
+}
+
+let current=null,busy=false,queued=null;
+async function go(id){
+  if(!(id==='home'||PAGES[id]))id='home';
+  if(id===current)return;
+  if(busy){queued=id;return}
+  busy=true;const first=current===null;current=id;
+  const fig=id==='home'?'face':PAGES[id].fig;
+  if(!first){
+    document.documentElement.classList.add('moving');
+    L.classList.add('out');R.classList.add('out');
+    await flowOut();
+  }
+  L.classList.add('out');R.classList.add('out');
+  renderText(id);
+  await drawIn(fig);
+  document.documentElement.classList.remove('moving');
+  busy=false;
+  if(queued){const q=queued;queued=null;go(q)}
+}
+addEventListener('hashchange',()=>go(location.hash.slice(1)||'home'));
+go(location.hash.slice(1)||'home');
+}
+</script>
+</body>
+</html>
